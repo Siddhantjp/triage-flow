@@ -114,12 +114,16 @@ app.add_middleware(
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "ok",
-        "zones_active": len(get_store().zones),
-        "scoring_loop": "running",
-        "uptime_seconds": int(time.time() - START_TIME)
-    }
+    try:
+        return {
+            "status": "ok",
+            "zones_active": len(get_store().zones),
+            "scoring_loop": "running",
+            "uptime_seconds": int(time.time() - START_TIME)
+        }
+    except Exception as e:
+        print(f"Error in /health: {e}")
+        return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
 
 
 @app.get("/state")
@@ -208,10 +212,13 @@ def get_audit_log():
 
 @app.websocket("/ws")
 async def websocket_endpoint(ws: WebSocket):
-    await manager.connect(ws)
     try:
+        await manager.connect(ws)
         # Keep connection alive; client can send pings
         while True:
             await ws.receive_text()
     except WebSocketDisconnect:
+        manager.disconnect(ws)
+    except Exception as e:
+        print(f"WebSocket error: {e}")
         manager.disconnect(ws)
