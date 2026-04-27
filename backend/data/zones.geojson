@@ -1,0 +1,725 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "name": "Riverside North",
+        "center_lat": 40.775,
+        "center_lng": -74.004
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.01,
+              40.77
+            ],
+            [
+              -73.998,
+              40.77
+            ],
+            [
+              -73.998,
+              40.78
+            ],
+            [
+              -74.01,
+              40.78
+            ],
+            [
+              -74.01,
+              40.77
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "name": "University Heights",
+        "center_lat": 40.775,
+        "center_lng": -73.992
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.998,
+              40.77
+            ],
+            [
+              -73.986,
+              40.77
+            ],
+            [
+              -73.986,
+              40.78
+            ],
+            [
+              -73.998,
+              40.78
+            ],
+            [
+              -73.998,
+              40.77
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "name": "Central Park",
+        "center_lat": 40.775,
+        "center_lng": -73.98
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.986,
+              40.77
+            ],
+            [
+              -73.974,
+              40.77
+            ],
+            [
+              -73.974,
+              40.78
+            ],
+            [
+              -73.986,
+              40.78
+            ],
+            [
+              -73.986,
+              40.77
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "name": "Upper East",
+        "center_lat": 40.775,
+        "center_lng": -73.968
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.974,
+              40.77
+            ],
+            [
+              -73.962,
+              40.77
+            ],
+            [
+              -73.962,
+              40.78
+            ],
+            [
+              -73.974,
+              40.78
+            ],
+            [
+              -73.974,
+              40.77
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "name": "Riverside South",
+        "center_lat": 40.765,
+        "center_lng": -74.004
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.01,
+              40.76
+            ],
+            [
+              -73.998,
+              40.76
+            ],
+            [
+              -73.998,
+              40.77
+            ],
+            [
+              -74.01,
+              40.77
+            ],
+            [
+              -74.01,
+              40.76
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "name": "Midtown West",
+        "center_lat": 40.765,
+        "center_lng": -73.992
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.998,
+              40.76
+            ],
+            [
+              -73.986,
+              40.76
+            ],
+            [
+              -73.986,
+              40.77
+            ],
+            [
+              -73.998,
+              40.77
+            ],
+            [
+              -73.998,
+              40.76
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "name": "Midtown",
+        "center_lat": 40.765,
+        "center_lng": -73.98
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.986,
+              40.76
+            ],
+            [
+              -73.974,
+              40.76
+            ],
+            [
+              -73.974,
+              40.77
+            ],
+            [
+              -73.986,
+              40.77
+            ],
+            [
+              -73.986,
+              40.76
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "name": "Midtown East",
+        "center_lat": 40.765,
+        "center_lng": -73.968
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.974,
+              40.76
+            ],
+            [
+              -73.962,
+              40.76
+            ],
+            [
+              -73.962,
+              40.77
+            ],
+            [
+              -73.974,
+              40.77
+            ],
+            [
+              -73.974,
+              40.76
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 9,
+        "name": "Chelsea",
+        "center_lat": 40.755,
+        "center_lng": -74.004
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.01,
+              40.75
+            ],
+            [
+              -73.998,
+              40.75
+            ],
+            [
+              -73.998,
+              40.76
+            ],
+            [
+              -74.01,
+              40.76
+            ],
+            [
+              -74.01,
+              40.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10,
+        "name": "Herald Square",
+        "center_lat": 40.755,
+        "center_lng": -73.992
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.998,
+              40.75
+            ],
+            [
+              -73.986,
+              40.75
+            ],
+            [
+              -73.986,
+              40.76
+            ],
+            [
+              -73.998,
+              40.76
+            ],
+            [
+              -73.998,
+              40.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11,
+        "name": "Murray Hill",
+        "center_lat": 40.755,
+        "center_lng": -73.98
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.986,
+              40.75
+            ],
+            [
+              -73.974,
+              40.75
+            ],
+            [
+              -73.974,
+              40.76
+            ],
+            [
+              -73.986,
+              40.76
+            ],
+            [
+              -73.986,
+              40.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12,
+        "name": "Gramercy Park",
+        "center_lat": 40.755,
+        "center_lng": -73.968
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.974,
+              40.75
+            ],
+            [
+              -73.962,
+              40.75
+            ],
+            [
+              -73.962,
+              40.76
+            ],
+            [
+              -73.974,
+              40.76
+            ],
+            [
+              -73.974,
+              40.75
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 13,
+        "name": "West Village",
+        "center_lat": 40.745,
+        "center_lng": -74.004
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.01,
+              40.74
+            ],
+            [
+              -73.998,
+              40.74
+            ],
+            [
+              -73.998,
+              40.75
+            ],
+            [
+              -74.01,
+              40.75
+            ],
+            [
+              -74.01,
+              40.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 14,
+        "name": "SoHo",
+        "center_lat": 40.745,
+        "center_lng": -73.992
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.998,
+              40.74
+            ],
+            [
+              -73.986,
+              40.74
+            ],
+            [
+              -73.986,
+              40.75
+            ],
+            [
+              -73.998,
+              40.75
+            ],
+            [
+              -73.998,
+              40.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 15,
+        "name": "East Village",
+        "center_lat": 40.745,
+        "center_lng": -73.98
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.986,
+              40.74
+            ],
+            [
+              -73.974,
+              40.74
+            ],
+            [
+              -73.974,
+              40.75
+            ],
+            [
+              -73.986,
+              40.75
+            ],
+            [
+              -73.986,
+              40.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 16,
+        "name": "Lower East Side",
+        "center_lat": 40.745,
+        "center_lng": -73.968
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.974,
+              40.74
+            ],
+            [
+              -73.962,
+              40.74
+            ],
+            [
+              -73.962,
+              40.75
+            ],
+            [
+              -73.974,
+              40.75
+            ],
+            [
+              -73.974,
+              40.74
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 17,
+        "name": "Tribeca",
+        "center_lat": 40.735,
+        "center_lng": -74.004
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -74.01,
+              40.73
+            ],
+            [
+              -73.998,
+              40.73
+            ],
+            [
+              -73.998,
+              40.74
+            ],
+            [
+              -74.01,
+              40.74
+            ],
+            [
+              -74.01,
+              40.73
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 18,
+        "name": "Financial District",
+        "center_lat": 40.735,
+        "center_lng": -73.992
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.998,
+              40.73
+            ],
+            [
+              -73.986,
+              40.73
+            ],
+            [
+              -73.986,
+              40.74
+            ],
+            [
+              -73.998,
+              40.74
+            ],
+            [
+              -73.998,
+              40.73
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 19,
+        "name": "Civic Center",
+        "center_lat": 40.735,
+        "center_lng": -73.98
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.986,
+              40.73
+            ],
+            [
+              -73.974,
+              40.73
+            ],
+            [
+              -73.974,
+              40.74
+            ],
+            [
+              -73.986,
+              40.74
+            ],
+            [
+              -73.986,
+              40.73
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 20,
+        "name": "Battery Park",
+        "center_lat": 40.735,
+        "center_lng": -73.968
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.974,
+              40.73
+            ],
+            [
+              -73.962,
+              40.73
+            ],
+            [
+              -73.962,
+              40.74
+            ],
+            [
+              -73.974,
+              40.74
+            ],
+            [
+              -73.974,
+              40.73
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
