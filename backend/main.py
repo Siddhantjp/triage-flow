@@ -4,9 +4,13 @@ import asyncio
 import json
 import os
 import time
+import math
 from contextlib import asynccontextmanager
 from typing import Any, Dict, List
 from dotenv import load_dotenv
+from datetime import datetime
+import urllib.request
+import urllib.error
 
 load_dotenv()
 
@@ -20,9 +24,154 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from firebase_config import initialize_firebase
-from models import HistoryEntry
+from models import HistoryEntry, Incident
 from simulator import Simulator
 from state import get_store
+
+# ---------------------------------------------------------------------------
+# Weather cache (Open-Meteo)
+# ---------------------------------------------------------------------------
+
+_weather_cache: Dict[str, Any] = {"rain_mm": 0.0, "updated_at": None}
+
+
+async def refresh_weather() -> None:
+    """Refresh rainfall (mm/hr) for Bengaluru via Open-Meteo."""
+    url = (
+        "https://api.open-meteo.com/v1/forecast?"
+        "latitude=12.9716&longitude=77.5946&hourly=precipitation&forecast_days=1&timezone=Asia%2FKolkata"
+    )
+    try:
+        def _fetch() -> Dict[str, Any]:
+            with urllib.request.urlopen(url, timeout=6) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+
+        data = await asyncio.to_thread(_fetch)
+        hourly = data.get("hourly") or {}
+        times = hourly.get("time") or []
+        precip = hourly.get("precipitation") or []
+        now_key = datetime.now().strftime("%Y-%m-%dT%H:00")
+        idx = times.index(now_key) if now_key in times else None
+        if idx is None or idx >= len(precip):
+            return
+        rain_mm = float(precip[idx] or 0.0)
+        _weather_cache["rain_mm"] = rain_mm
+        _weather_cache["updated_at"] = datetime.now().isoformat()
+        # Plumb into in-memory store for scoring multiplier
+        try:
+            get_store().weather_rain_mm = rain_mm
+        except Exception:
+            pass
+    except Exception:
+        # Keep previous value on failures
+        return
+
+
+async def _weather_loop() -> None:
+    # Run immediately on startup, then every 10 minutes
+    await refresh_weather()
+    while True:
+        await asyncio.sleep(600)
+        await refresh_weather()
+
+
+# ---------------------------------------------------------------------------
+# Optimization engine
+# ---------------------------------------------------------------------------
+
+def compute_optimization(zones: List[Dict[str, Any]] | List[Any], units: List[Dict[str, Any]] | List[Any]) -> Dict[str, Any]:
+    def _get(obj: Any, key: str, default: Any = None) -> Any:
+        return getattr(obj, key, obj.get(key, default) if isinstance(obj, dict) else default)
+
+    zone_rows = []
+    for z in zones or []:
+        zid = int(_get(z, "id", 0) or 0)
+        status = str(_get(z, "status", "green"))
+        pressure = float(_get(z, "pressure_score", 0.0) or 0.0)
+        score = pressure * (1.5 if status == "red" else 1.0)
+        zone_rows.append({
+            "zone_id": zid,
+            "zone_name": str(_get(z, "name", f"Zone {zid}")),
+            "status": status,
+            "pressure_score": pressure,
+            "score": score,
+        })
+
+    zone_rows.sort(key=lambda r: r["score"], reverse=True)
+
+    total_available = sum(1 for u in (units or []) if str(_get(u, "status", "")) == "available")
+
+    current_count: Dict[int, int] = {}
+    for u in units or []:
+        if str(_get(u, "status", "")) != "available":
+            continue
+        zid = int(_get(u, "zone_id", 0) or 0)
+        current_count[zid] = current_count.get(zid, 0) + 1
+
+    n_zones = max(1, len(zone_rows))
+    n_top = max(1, int(math.ceil(n_zones * 0.25)))
+    top_ids = {r["zone_id"] for r in zone_rows[:n_top]}
+
+    # Distribute recommended units
+    recommended: Dict[int, int] = {r["zone_id"]: 1 for r in zone_rows}  # minimum 1 each
+    if total_available > 0:
+        top_pool = int(math.ceil(total_available * 0.5))
+        rest_pool = max(0, total_available - top_pool)
+
+        per_top = int(math.ceil(top_pool / max(1, n_top)))
+        for zid in top_ids:
+            recommended[zid] = max(1, per_top)
+
+        remaining_zones = [r["zone_id"] for r in zone_rows if r["zone_id"] not in top_ids]
+        if remaining_zones:
+            per_rest = int(math.ceil(rest_pool / len(remaining_zones))) if rest_pool > 0 else 0
+            for zid in remaining_zones:
+                recommended[zid] = max(recommended.get(zid, 1), max(1, per_rest) if rest_pool > 0 else 1)
+
+        # Cap total recommended at total_available (reduce from lowest priority)
+        total_rec = sum(recommended.values())
+        if total_rec > total_available:
+            overflow = total_rec - total_available
+            for r in reversed(zone_rows):  # lowest scores first
+                if overflow <= 0:
+                    break
+                zid = r["zone_id"]
+                if recommended.get(zid, 1) > 1:
+                    take = min(overflow, recommended[zid] - 1)
+                    recommended[zid] -= take
+                    overflow -= take
+
+    scores = [r["score"] for r in zone_rows] or [0.0]
+    smin, smax = min(scores), max(scores)
+    denom = (smax - smin) if (smax - smin) != 0 else 1.0
+
+    allocation_plan = []
+    deltas = []
+    for r in zone_rows:
+        zid = r["zone_id"]
+        cur = int(current_count.get(zid, 0))
+        rec = int(recommended.get(zid, 1))
+        delta = rec - cur
+        deltas.append(abs(delta))
+        priority = ((r["score"] - smin) / denom) * 100.0
+        allocation_plan.append({
+            "zone_id": zid,
+            "zone_name": r["zone_name"],
+            "current_units": cur,
+            "recommended_units": rec,
+            "delta": delta,
+            "priority_score": round(float(priority), 1),
+        })
+
+    mean_abs_delta = (sum(deltas) / len(deltas)) if deltas else 0.0
+    optimization_score = max(0.0, min(100.0, 100.0 - mean_abs_delta * 5.0))
+
+    return {
+        "allocation_plan": allocation_plan,
+        "optimization_score": round(float(optimization_score), 1),
+        "total_available_units": int(total_available),
+        "shortage": bool(total_available < 3),
+    }
 
 # ---------------------------------------------------------------------------
 # WebSocket connection manager
@@ -130,6 +279,7 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         print(f"Lifespan initialization error: {e}")
     task = asyncio.create_task(_simulation_loop(sim)) if sim is not None else None
+    weather_task = asyncio.create_task(_weather_loop())
     yield
     if task is not None:
         task.cancel()
@@ -137,6 +287,11 @@ async def lifespan(app: FastAPI):
             await task
         except asyncio.CancelledError:
             pass
+    weather_task.cancel()
+    try:
+        await weather_task
+    except asyncio.CancelledError:
+        pass
 
 
 # ---------------------------------------------------------------------------
@@ -187,6 +342,109 @@ def get_state():
         return get_store().get_state()
     except Exception as e:
         print(f"Error in /state: {e}")
+        return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
+
+@app.get("/weather")
+def get_weather():
+    try:
+        return {
+            "rain_mm": float(_weather_cache.get("rain_mm") or 0.0),
+            "updated_at": _weather_cache.get("updated_at"),
+        }
+    except Exception as e:
+        print(f"Error in /weather: {e}")
+        return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
+
+@app.get("/optimize")
+def optimize():
+    try:
+        state = get_store().get_state()
+        payload = compute_optimization(state.zones, state.units)
+        return {
+            "allocation_plan": payload["allocation_plan"],
+            "optimization_score": payload["optimization_score"],
+            "total_available_units": payload["total_available_units"],
+            "shortage": payload["shortage"],
+        }
+    except Exception as e:
+        print(f"Error in /optimize: {e}")
+        return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
+
+@app.get("/predict/{zone_id}")
+def predict(zone_id: int):
+    try:
+        points: List[HistoryEntry] = get_store().get_history(zone_id)[-12:]
+        if not points:
+            return {
+                "zone_id": zone_id,
+                "predicted": [],
+                "surge_expected": False,
+                "surge_at_minutes": None,
+            }
+        y = [float(p.pressure_score) for p in points]
+        n = len(y)
+        x = list(range(n))
+        sum_x = sum(x)
+        sum_y = sum(y)
+        sum_x2 = sum(i * i for i in x)
+        sum_xy = sum(x[i] * y[i] for i in range(n))
+        denom = (n * sum_x2 - sum_x * sum_x)
+        slope = ((n * sum_xy - sum_x * sum_y) / denom) if denom != 0 else 0.0
+        intercept = (sum_y - slope * sum_x) / n if n else 0.0
+
+        predicted = []
+        surge_expected = False
+        surge_at_minutes = None
+        for i in range(1, 13):
+            val = intercept + slope * (n + i)
+            val = min(100.0, max(0.0, float(val)))
+            minutes = i * 5
+            predicted.append({"minutes_ahead": minutes, "predicted_score": round(val, 2)})
+            if (not surge_expected) and i <= 6 and val > 75:
+                surge_expected = True
+                surge_at_minutes = minutes
+
+        return {
+            "zone_id": zone_id,
+            "predicted": predicted,
+            "surge_expected": surge_expected,
+            "surge_at_minutes": surge_at_minutes,
+        }
+    except Exception as e:
+        print(f"Error in /predict: {e}")
+        return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
+
+@app.get("/impact")
+def impact():
+    try:
+        accepted = int(get_store().accepted_count)
+        return {
+            "minutes_saved": accepted * 7,
+            "lives_impacted": accepted * 7 * 12,
+            "optimization_sessions": accepted,
+            "co2_avoided_kg": round(accepted * 2.3, 1),
+        }
+    except Exception as e:
+        print(f"Error in /impact: {e}")
+        return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
+
+@app.post("/mutual-aid")
+def mutual_aid(payload: Dict[str, Any]):
+    try:
+        requesting_zone_id = int(payload.get("requesting_zone_id", 1))
+        units_needed = int(payload.get("units_needed", 1))
+        # Synthetic incident log entry
+        get_store().add_incident(Incident(
+            id=f"mutual_aid_{int(time.time())}",
+            zone_id=requesting_zone_id,
+            type="mutual_aid_request",
+            severity="high",
+            timestamp=datetime.now().isoformat(),
+            description=f"Mutual aid requested for zone {requesting_zone_id} ({units_needed} units needed).",
+        ))
+        return {"status": "requested", "eta_minutes": 15, "responding_district": "Tumkur"}
+    except Exception as e:
+        print(f"Error in /mutual-aid: {e}")
         return JSONResponse(status_code=500, content={"error": "Internal Server Error"})
 
 

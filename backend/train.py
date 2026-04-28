@@ -10,11 +10,12 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import train_test_split
 
 ZONE_NAMES = [
-    "Northgate", "Riverside", "Central", "Eastfield",
-    "Harbourside", "Millbrook", "Queensway", "Docklands",
-    "Westend", "Highpark", "Southside", "Floodplain",
-    "Midtown", "Crossroads", "Lakeside", "Oldtown",
-    "Newbridge", "Marshgate", "Hilltop", "Ferndale",
+    # Bengaluru localities (20 zones)
+    "MG Road", "Indiranagar", "Koramangala", "HSR Layout",
+    "Whitefield", "Marathahalli", "Bellandur", "Sarjapur Road",
+    "Jayanagar", "JP Nagar", "Banashankari", "Vijayanagar",
+    "Malleshwaram", "Rajajinagar", "Hebbal", "RT Nagar",
+    "KR Puram", "Yelahanka", "Peenya", "Electronic City",
 ]
 
 FEATURES = [
@@ -30,12 +31,13 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 
 
 # ---------------------------------------------------------------------------
-# GeoJSON generation – 4 columns × 5 rows grid over Manhattan-ish area
+# GeoJSON generation – 4 columns × 5 rows grid over Bengaluru
 # ---------------------------------------------------------------------------
 
 def generate_zones_geojson() -> dict:
-    base_lat, base_lng = 40.73, -74.01
-    cell_h, cell_w = 0.01, 0.012
+    # Roughly covers central Bengaluru to ORR-ish area.
+    base_lat, base_lng = 12.935, 77.56
+    cell_h, cell_w = 0.015, 0.02
 
     features = []
     for i in range(20):

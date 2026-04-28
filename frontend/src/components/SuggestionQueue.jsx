@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const formatTimeAgo = (seconds) => {
@@ -39,10 +39,10 @@ function SuggestionCard({ s, onAccept, onDismiss, zoneName }) {
   }
 
   const urgencyClass = elapsed > 60
-    ? 'border-l-[3px] border-l-[#C94040]'
+    ? 'border-l-[3px] border-l-[#D93025]'
     : elapsed >= 30
-      ? 'border-l-[3px] border-l-[#D4860A]'
-      : 'border-l-[3px] border-l-[#2ECC8F]';
+      ? 'border-l-[3px] border-l-[#E37400]'
+      : 'border-l-[3px] border-l-[#1E8E6E]';
 
   return (
     <motion.div
@@ -52,18 +52,20 @@ function SuggestionCard({ s, onAccept, onDismiss, zoneName }) {
       exit={{ opacity: 0, x: -20, height: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0, transition: { type: 'spring', stiffness: 300, damping: 30 } }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
       whileHover={{ scale: 1.01 }}
-      className={`bg-[#141720] border border-[rgba(255,255,255,0.07)] rounded-xl p-4 mb-3 transition-colors ${animationClass} overflow-hidden ${urgencyClass}`}
+      className={`bg-white border border-[rgba(99,120,160,0.15)] rounded-xl p-3 mb-2 transition-colors ${animationClass} overflow-hidden ${urgencyClass} shadow-sm`}
     >
       <div className="flex justify-between items-start mb-2">
-        <h3 className="text-[#e8e6e0] font-medium">Move {s.unit_ids.length} units: → {zoneName || `Zone ${s.zone_id}`}</h3>
-        <span className={`font-mono-data text-xs ${isUrgent ? 'text-[#C94040] font-bold' : 'text-[#6B7280]'}`}>
+        <h3 className="text-[#1C2B4A] font-semibold">
+          Move {s.unit_ids.length} units: → {zoneName || `Zone ${s.zone_id}`}
+        </h3>
+        <span className={`font-mono text-xs ${isUrgent ? 'text-[#D93025] font-bold' : 'text-[#5F6B7C]'}`}>
           {formatTimeAgo(elapsed)}
         </span>
       </div>
       
-      <div className="flex flex-wrap gap-2 mb-4">
+      <div className="flex flex-wrap gap-2 mb-3">
         {s.explanation && s.explanation.map((reason, i) => (
-          <span key={i} className="bg-white/5 border border-white/10 text-white/70 text-xs px-2 py-1 rounded">
+          <span key={i} className="bg-[#F8FAFF] border border-[rgba(99,120,160,0.15)] text-[#5F6B7C] text-[11px] px-2 py-1 rounded font-mono">
             {reason}
           </span>
         ))}
@@ -73,14 +75,14 @@ function SuggestionCard({ s, onAccept, onDismiss, zoneName }) {
         <button 
           onClick={handleAccept}
           disabled={isAccepting}
-          className="flex-1 bg-[#1A2B1F] border border-[#2ECC8F] text-[#2ECC8F] hover:bg-[#1E3324] active:scale-95 transition-all duration-150 rounded-md py-1.5 text-sm disabled:opacity-50"
+          className="flex-1 bg-[#E6F4EA] border border-[rgba(30,142,110,0.35)] text-[#1E8E6E] hover:bg-[#DDF3E7] active:scale-95 transition-all duration-150 rounded-md py-1 text-xs h-7 disabled:opacity-50 font-semibold"
         >
           {isAccepting ? 'Accepted' : 'Accept'}
         </button>
         <button 
           onClick={() => onDismiss(s.id)}
           disabled={isAccepting}
-          className="flex-1 bg-transparent border border-[rgba(255,255,255,0.1)] text-[#6B7280] hover:border-[rgba(255,255,255,0.2)] hover:text-[#D4D8E0] rounded-md py-1.5 text-sm transition-all disabled:opacity-50"
+          className="flex-1 bg-white border border-[rgba(99,120,160,0.20)] text-[#5F6B7C] hover:border-[rgba(26,115,232,0.35)] hover:text-[#1A73E8] rounded-md py-1 text-xs h-7 transition-all disabled:opacity-50 font-semibold"
         >
           Dismiss
         </button>
@@ -92,17 +94,18 @@ function SuggestionCard({ s, onAccept, onDismiss, zoneName }) {
 export default function SuggestionQueue({ suggestions, zones, onAccept, onDismiss, hasRedZone }) {
   if (!suggestions || suggestions.length === 0) {
     return (
-      <div className="bg-[#141720] border border-[rgba(255,255,255,0.07)] rounded-xl p-6 text-center text-[#6B7280] text-sm font-mono-data tracking-widest mb-4">
-        System nominal — no action needed
+      <div className="bg-white border border-[rgba(99,120,160,0.15)] rounded-xl h-16 flex items-center justify-center gap-2 text-[#1E8E6E] text-[11px] font-mono uppercase tracking-widest">
+        <span className="w-2 h-2 rounded-full bg-[#1E8E6E]" />
+        <span className="text-[#5F6B7C]">System Nominal</span>
       </div>
     );
   }
 
   return (
-    <div className={`mb-4 transition-colors duration-1000 p-2 -mx-2 rounded ${hasRedZone ? 'border border-[#E24B4A] bg-[#E24B4A]/10' : 'border border-transparent'}`}>
-      <h2 className="text-lg font-semibold text-[#e8e6e0] mb-3 px-2">Suggestion Queue</h2>
+    <div className={`min-h-0 flex flex-col ${hasRedZone ? 'ring-1 ring-[#D93025]/30 rounded-xl p-2 bg-[#FEE8E7]/30' : ''}`}>
+      <h2 className="text-sm font-bold text-[#1C2B4A] mb-2 px-1">Suggestion Queue</h2>
       <AnimatePresence mode="popLayout">
-        <div className="space-y-1">
+        <div className="space-y-1 overflow-y-auto pr-1" style={{ maxHeight: '40vh' }}>
           {suggestions.map((s) => (
             <SuggestionCard
               key={s.id}
@@ -121,10 +124,10 @@ export default function SuggestionQueue({ suggestions, zones, onAccept, onDismis
         }
         
         @keyframes acceptCollapse {
-          0% { background-color: #1a1d27; max-height: 200px; opacity: 1; }
-          20% { background-color: rgba(29, 158, 117, 0.4); max-height: 200px; opacity: 1; }
-          60% { background-color: rgba(29, 158, 117, 0.4); max-height: 200px; opacity: 1; margin-bottom: 0.75rem; padding: 1rem; }
-          100% { background-color: rgba(29, 158, 117, 0); max-height: 0px; opacity: 0; margin-bottom: 0; padding: 0; border-width: 0; }
+          0% { background-color: #fff; max-height: 220px; opacity: 1; }
+          20% { background-color: rgba(30, 142, 110, 0.15); max-height: 220px; opacity: 1; }
+          60% { background-color: rgba(30, 142, 110, 0.12); max-height: 220px; opacity: 1; margin-bottom: 0.75rem; padding: 1rem; }
+          100% { background-color: rgba(30, 142, 110, 0); max-height: 0px; opacity: 0; margin-bottom: 0; padding: 0; border-width: 0; }
         }
         
         .shake-animation {
@@ -134,8 +137,8 @@ export default function SuggestionQueue({ suggestions, zones, onAccept, onDismis
 
         @keyframes shake {
           0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-3px); }
-          75% { transform: translateX(3px); }
+          25% { transform: translateX(-2px); }
+          75% { transform: translateX(2px); }
         }
       `}</style>
     </div>

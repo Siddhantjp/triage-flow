@@ -1,16 +1,26 @@
-# React + Vite
+# TriageFlow Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This frontend is the live operations dashboard for TriageFlow.
 
-Currently, two official plugins are available:
+## Dev setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+By default it expects the backend at `http://localhost:8000`.
 
-## React Compiler
+## Environment variables
+- `VITE_API_BASE_URL`: REST API base (default `http://localhost:8000`)
+- `VITE_WS_URL`: WebSocket URL (default `ws://localhost:8000/ws`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Key UI features
+- Bengaluru **ward GeoJSON** pressure polygons (Leaflet)
+- Animated unit dispatch + status icons
+- Optimization summary + panel
+- Weather badge + rainfall overlay
+- Forecast chart (predictive surge)
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Shortcuts
+`F` run flood, `R` reset, `A` accept first suggestion, `C` analysis, `O` optimize, `Esc` close overlays.

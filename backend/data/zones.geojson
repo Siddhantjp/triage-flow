@@ -3,723 +3,103 @@
   "features": [
     {
       "type": "Feature",
-      "properties": {
-        "id": 1,
-        "name": "Northgate",
-        "center_lat": 40.775,
-        "center_lng": -74.004
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -74.01,
-              40.77
-            ],
-            [
-              -73.998,
-              40.77
-            ],
-            [
-              -73.998,
-              40.78
-            ],
-            [
-              -74.01,
-              40.78
-            ],
-            [
-              -74.01,
-              40.77
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 1, "name": "MG Road", "center_lat": 12.9759, "center_lng": 77.6066 },
+      "geometry": { "type": "Point", "coordinates": [77.6066, 12.9759] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 2,
-        "name": "Riverside",
-        "center_lat": 40.775,
-        "center_lng": -73.992
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.998,
-              40.77
-            ],
-            [
-              -73.986,
-              40.77
-            ],
-            [
-              -73.986,
-              40.78
-            ],
-            [
-              -73.998,
-              40.78
-            ],
-            [
-              -73.998,
-              40.77
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 2, "name": "Indiranagar", "center_lat": 12.9719, "center_lng": 77.6412 },
+      "geometry": { "type": "Point", "coordinates": [77.6412, 12.9719] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 3,
-        "name": "Central",
-        "center_lat": 40.775,
-        "center_lng": -73.98
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.986,
-              40.77
-            ],
-            [
-              -73.974,
-              40.77
-            ],
-            [
-              -73.974,
-              40.78
-            ],
-            [
-              -73.986,
-              40.78
-            ],
-            [
-              -73.986,
-              40.77
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 3, "name": "Koramangala", "center_lat": 12.9352, "center_lng": 77.6245 },
+      "geometry": { "type": "Point", "coordinates": [77.6245, 12.9352] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 4,
-        "name": "Eastfield",
-        "center_lat": 40.775,
-        "center_lng": -73.968
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.974,
-              40.77
-            ],
-            [
-              -73.962,
-              40.77
-            ],
-            [
-              -73.962,
-              40.78
-            ],
-            [
-              -73.974,
-              40.78
-            ],
-            [
-              -73.974,
-              40.77
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 4, "name": "HSR Layout", "center_lat": 12.9116, "center_lng": 77.6387 },
+      "geometry": { "type": "Point", "coordinates": [77.6387, 12.9116] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 5,
-        "name": "Harbourside",
-        "center_lat": 40.765,
-        "center_lng": -74.004
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -74.01,
-              40.76
-            ],
-            [
-              -73.998,
-              40.76
-            ],
-            [
-              -73.998,
-              40.77
-            ],
-            [
-              -74.01,
-              40.77
-            ],
-            [
-              -74.01,
-              40.76
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 5, "name": "Whitefield", "center_lat": 12.9698, "center_lng": 77.7499 },
+      "geometry": { "type": "Point", "coordinates": [77.7499, 12.9698] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 6,
-        "name": "Millbrook",
-        "center_lat": 40.765,
-        "center_lng": -73.992
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.998,
-              40.76
-            ],
-            [
-              -73.986,
-              40.76
-            ],
-            [
-              -73.986,
-              40.77
-            ],
-            [
-              -73.998,
-              40.77
-            ],
-            [
-              -73.998,
-              40.76
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 6, "name": "Marathahalli", "center_lat": 12.9592, "center_lng": 77.6974 },
+      "geometry": { "type": "Point", "coordinates": [77.6974, 12.9592] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 7,
-        "name": "Queensway",
-        "center_lat": 40.765,
-        "center_lng": -73.98
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.986,
-              40.76
-            ],
-            [
-              -73.974,
-              40.76
-            ],
-            [
-              -73.974,
-              40.77
-            ],
-            [
-              -73.986,
-              40.77
-            ],
-            [
-              -73.986,
-              40.76
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 7, "name": "Bellandur", "center_lat": 12.9255, "center_lng": 77.6760 },
+      "geometry": { "type": "Point", "coordinates": [77.676, 12.9255] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 8,
-        "name": "Docklands",
-        "center_lat": 40.765,
-        "center_lng": -73.968
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.974,
-              40.76
-            ],
-            [
-              -73.962,
-              40.76
-            ],
-            [
-              -73.962,
-              40.77
-            ],
-            [
-              -73.974,
-              40.77
-            ],
-            [
-              -73.974,
-              40.76
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 8, "name": "Sarjapur Road", "center_lat": 12.9121, "center_lng": 77.6850 },
+      "geometry": { "type": "Point", "coordinates": [77.685, 12.9121] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 9,
-        "name": "Westend",
-        "center_lat": 40.755,
-        "center_lng": -74.004
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -74.01,
-              40.75
-            ],
-            [
-              -73.998,
-              40.75
-            ],
-            [
-              -73.998,
-              40.76
-            ],
-            [
-              -74.01,
-              40.76
-            ],
-            [
-              -74.01,
-              40.75
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 9, "name": "Jayanagar", "center_lat": 12.9250, "center_lng": 77.5938 },
+      "geometry": { "type": "Point", "coordinates": [77.5938, 12.925] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 10,
-        "name": "Highpark",
-        "center_lat": 40.755,
-        "center_lng": -73.992
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.998,
-              40.75
-            ],
-            [
-              -73.986,
-              40.75
-            ],
-            [
-              -73.986,
-              40.76
-            ],
-            [
-              -73.998,
-              40.76
-            ],
-            [
-              -73.998,
-              40.75
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 10, "name": "JP Nagar", "center_lat": 12.9077, "center_lng": 77.5850 },
+      "geometry": { "type": "Point", "coordinates": [77.585, 12.9077] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 11,
-        "name": "Southside",
-        "center_lat": 40.755,
-        "center_lng": -73.98
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.986,
-              40.75
-            ],
-            [
-              -73.974,
-              40.75
-            ],
-            [
-              -73.974,
-              40.76
-            ],
-            [
-              -73.986,
-              40.76
-            ],
-            [
-              -73.986,
-              40.75
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 11, "name": "Banashankari", "center_lat": 12.9255, "center_lng": 77.5468 },
+      "geometry": { "type": "Point", "coordinates": [77.5468, 12.9255] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 12,
-        "name": "Floodplain",
-        "center_lat": 40.755,
-        "center_lng": -73.968
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.974,
-              40.75
-            ],
-            [
-              -73.962,
-              40.75
-            ],
-            [
-              -73.962,
-              40.76
-            ],
-            [
-              -73.974,
-              40.76
-            ],
-            [
-              -73.974,
-              40.75
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 12, "name": "Vijayanagar", "center_lat": 12.9719, "center_lng": 77.5266 },
+      "geometry": { "type": "Point", "coordinates": [77.5266, 12.9719] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 13,
-        "name": "Midtown",
-        "center_lat": 40.745,
-        "center_lng": -74.004
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -74.01,
-              40.74
-            ],
-            [
-              -73.998,
-              40.74
-            ],
-            [
-              -73.998,
-              40.75
-            ],
-            [
-              -74.01,
-              40.75
-            ],
-            [
-              -74.01,
-              40.74
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 13, "name": "Malleshwaram", "center_lat": 13.0076, "center_lng": 77.5646 },
+      "geometry": { "type": "Point", "coordinates": [77.5646, 13.0076] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 14,
-        "name": "Crossroads",
-        "center_lat": 40.745,
-        "center_lng": -73.992
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.998,
-              40.74
-            ],
-            [
-              -73.986,
-              40.74
-            ],
-            [
-              -73.986,
-              40.75
-            ],
-            [
-              -73.998,
-              40.75
-            ],
-            [
-              -73.998,
-              40.74
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 14, "name": "Rajajinagar", "center_lat": 12.9913, "center_lng": 77.5537 },
+      "geometry": { "type": "Point", "coordinates": [77.5537, 12.9913] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 15,
-        "name": "Lakeside",
-        "center_lat": 40.745,
-        "center_lng": -73.98
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.986,
-              40.74
-            ],
-            [
-              -73.974,
-              40.74
-            ],
-            [
-              -73.974,
-              40.75
-            ],
-            [
-              -73.986,
-              40.75
-            ],
-            [
-              -73.986,
-              40.74
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 15, "name": "Hebbal", "center_lat": 13.0358, "center_lng": 77.5970 },
+      "geometry": { "type": "Point", "coordinates": [77.597, 13.0358] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 16,
-        "name": "Oldtown",
-        "center_lat": 40.745,
-        "center_lng": -73.968
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.974,
-              40.74
-            ],
-            [
-              -73.962,
-              40.74
-            ],
-            [
-              -73.962,
-              40.75
-            ],
-            [
-              -73.974,
-              40.75
-            ],
-            [
-              -73.974,
-              40.74
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 16, "name": "RT Nagar", "center_lat": 13.0214, "center_lng": 77.5959 },
+      "geometry": { "type": "Point", "coordinates": [77.5959, 13.0214] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 17,
-        "name": "Newbridge",
-        "center_lat": 40.735,
-        "center_lng": -74.004
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -74.01,
-              40.73
-            ],
-            [
-              -73.998,
-              40.73
-            ],
-            [
-              -73.998,
-              40.74
-            ],
-            [
-              -74.01,
-              40.74
-            ],
-            [
-              -74.01,
-              40.73
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 17, "name": "KR Puram", "center_lat": 13.0070, "center_lng": 77.6957 },
+      "geometry": { "type": "Point", "coordinates": [77.6957, 13.007] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 18,
-        "name": "Marshgate",
-        "center_lat": 40.735,
-        "center_lng": -73.992
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.998,
-              40.73
-            ],
-            [
-              -73.986,
-              40.73
-            ],
-            [
-              -73.986,
-              40.74
-            ],
-            [
-              -73.998,
-              40.74
-            ],
-            [
-              -73.998,
-              40.73
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 18, "name": "Yelahanka", "center_lat": 13.1007, "center_lng": 77.5963 },
+      "geometry": { "type": "Point", "coordinates": [77.5963, 13.1007] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 19,
-        "name": "Hilltop",
-        "center_lat": 40.735,
-        "center_lng": -73.98
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.986,
-              40.73
-            ],
-            [
-              -73.974,
-              40.73
-            ],
-            [
-              -73.974,
-              40.74
-            ],
-            [
-              -73.986,
-              40.74
-            ],
-            [
-              -73.986,
-              40.73
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 19, "name": "Peenya", "center_lat": 13.0285, "center_lng": 77.5190 },
+      "geometry": { "type": "Point", "coordinates": [77.519, 13.0285] }
     },
     {
       "type": "Feature",
-      "properties": {
-        "id": 20,
-        "name": "Ferndale",
-        "center_lat": 40.735,
-        "center_lng": -73.968
-      },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              -73.974,
-              40.73
-            ],
-            [
-              -73.962,
-              40.73
-            ],
-            [
-              -73.962,
-              40.74
-            ],
-            [
-              -73.974,
-              40.74
-            ],
-            [
-              -73.974,
-              40.73
-            ]
-          ]
-        ]
-      }
+      "properties": { "id": 20, "name": "Electronic City", "center_lat": 12.8399, "center_lng": 77.6770 },
+      "geometry": { "type": "Point", "coordinates": [77.677, 12.8399] }
     }
   ]
 }

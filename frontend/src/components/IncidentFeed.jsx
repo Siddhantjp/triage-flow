@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const formatTimeAgo = (isoString) => {
@@ -17,32 +16,34 @@ export default function IncidentFeed({ incidents }) {
   );
 
   return (
-    <div className="mb-4">
-      <h2 className="text-lg font-semibold text-[#e8e6e0] mb-3">Incident Feed</h2>
-      <div className="bg-[#0F1218] border border-[rgba(255,255,255,0.07)] rounded-xl overflow-hidden mb-4">
-        <div className="h-[220px] overflow-y-auto custom-scrollbar">
-        <div className="space-y-2">
+    <div className="h-full flex flex-col min-h-0">
+      <h2 className="text-lg font-bold text-[#1C2B4A] mb-3">Incident Feed</h2>
+      <div className="bg-white border border-[rgba(99,120,160,0.15)] rounded-xl overflow-hidden shadow-sm flex-1 min-h-0">
+        <div className="flex-1 overflow-y-auto min-h-0 max-h-[200px]">
+        <div className="space-y-0">
           <AnimatePresence>
           {sortedIncidents.map((inc) => (
             <motion.div
               key={inc.id}
               layout
-              initial={{ opacity: 0, backgroundColor: 'rgba(0,194,255,0.15)' }}
-              animate={{ opacity: 1, backgroundColor: 'rgba(0,0,0,0)' }}
+              initial={{ opacity: 0, backgroundColor: 'rgba(26,115,232,0.08)' }}
+              animate={{ opacity: 1, backgroundColor: 'rgba(255,255,255,0)' }}
               transition={{ duration: 0.8 }}
-              className="flex justify-between items-center px-4 py-2.5 border-b border-white/5 hover:bg-white/3 transition-colors"
+              className="flex justify-between items-center px-4 py-2.5 border-b border-[rgba(99,120,160,0.12)] hover:bg-[#F8FAFF] transition-colors"
             >
               <div className="flex flex-col">
-                <span className="text-sm text-white/80">Zone <span className="font-mono-data">{inc.zone_id}</span> • {inc.type}</span>
-                <span className="font-mono-data text-[10px] text-white/30">{formatTimeAgo(inc.timestamp)}</span>
+                <span className="text-sm text-[#1C2B4A]">
+                  Zone <span className="font-mono">{inc.zone_id}</span> • {inc.type}
+                </span>
+                <span className="font-mono text-[10px] text-[#9AA3B0]">{formatTimeAgo(inc.timestamp)}</span>
               </div>
               <span 
-                className={`text-[10px] font-mono-data px-2 py-0.5 rounded-sm ${
+                className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
                   inc.severity === 'high'
-                    ? 'bg-[#1E1414] text-[#C94040] border border-[#C94040]'
+                    ? 'bg-[#FEE8E7] text-[#D93025] border border-[rgba(217,48,37,0.35)]'
                     : inc.severity === 'medium'
-                      ? 'bg-[#1E1A10] text-[#D4860A] border border-[#D4860A]'
-                      : 'bg-[#101E18] text-[#2ECC8F] border border-[#2ECC8F]'
+                      ? 'bg-[#FFF3E0] text-[#E37400] border border-[rgba(227,116,0,0.35)]'
+                      : 'bg-[#E6F4EA] text-[#1E8E6E] border border-[rgba(30,142,110,0.35)]'
                 }`}
               >
                 {inc.severity}
@@ -51,7 +52,7 @@ export default function IncidentFeed({ incidents }) {
           ))}
           </AnimatePresence>
           {sortedIncidents.length === 0 && (
-            <div className="text-center text-[#888780] text-sm py-4">No incidents</div>
+            <div className="text-center text-[#5F6B7C] font-mono text-xs py-10">No incidents</div>
           )}
         </div>
         </div>

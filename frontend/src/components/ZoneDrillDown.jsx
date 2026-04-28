@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Area } from 'recharts';
@@ -6,9 +6,9 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 const statusColors = {
-  green: '#2ECC8F',
-  amber: '#D4860A',
-  red: '#C94040',
+  green: '#1E8E6E',
+  amber: '#E37400',
+  red: '#D93025',
 };
 
 export default function ZoneDrillDown({ zoneId, zoneData, onClose }) {
@@ -35,10 +35,10 @@ export default function ZoneDrillDown({ zoneId, zoneData, onClose }) {
   const statusColor = statusColors[zoneData.status] || statusColors.green;
 
   const statusBadgeClass = zoneData.status === 'red'
-    ? 'bg-[#1E1414] text-[#C94040] border border-[rgba(201,64,64,0.5)]'
+    ? 'bg-[#FEE8E7] text-[#D93025] border border-[rgba(217,48,37,0.35)]'
     : zoneData.status === 'amber'
-      ? 'bg-[#1E1A10] text-[#D4860A] border border-[rgba(212,134,10,0.5)]'
-      : 'bg-[#101E18] text-[#2ECC8F] border border-[rgba(46,204,143,0.5)]';
+      ? 'bg-[#FFF3E0] text-[#E37400] border border-[rgba(227,116,0,0.35)]'
+      : 'bg-[#E6F4EA] text-[#1E8E6E] border border-[rgba(30,142,110,0.35)]';
 
   return (
     <motion.div
@@ -46,11 +46,11 @@ export default function ZoneDrillDown({ zoneId, zoneData, onClose }) {
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: '100%', opacity: 0 }}
       transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-      className="fixed top-0 right-0 h-full w-[400px] z-[1000] bg-[#0F1218] border-l border-[rgba(255,255,255,0.07)] shadow-[-20px_0_60px_rgba(0,0,0,0.5)] p-6 overflow-y-auto"
+      className="absolute top-0 right-0 h-full w-[380px] z-[500] bg-white/97 backdrop-blur-sm border-l border-[rgba(99,120,160,0.15)] shadow-[-8px_0_32px_rgba(0,0,0,0.1)] p-4 overflow-y-auto rounded-l-xl"
     >
       <div className="flex justify-between items-center mb-6">
         <div>
-          <h2 className="text-xl font-bold text-[#D4D8E0]">{zoneData.name || `Zone ${zoneId}`}</h2>
+          <h2 className="text-xl font-bold text-[#1C2B4A]">{zoneData.name || `Zone ${zoneId}`}</h2>
           <span 
             className={`inline-block mt-1 px-2 py-1 rounded text-xs uppercase font-semibold ${statusBadgeClass}`}
           >
@@ -59,15 +59,15 @@ export default function ZoneDrillDown({ zoneId, zoneData, onClose }) {
         </div>
         <button 
           onClick={onClose}
-          className="text-[#888780] hover:text-[#e8e6e0] text-2xl font-bold leading-none"
+          className="text-[#9AA3B0] hover:text-[#1C2B4A] text-2xl font-bold leading-none"
         >
           &times;
         </button>
       </div>
 
       <div className="mb-6">
-        <h3 className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#3D4454] mb-3">Pressure Trend (30 min)</h3>
-        <div className="h-[200px] bg-[#141720] rounded-xl border border-[rgba(255,255,255,0.07)] p-3">
+        <h3 className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#5F6B7C] mb-3">Pressure Trend (30 min)</h3>
+        <div className="h-[200px] bg-[#F8FAFF] rounded-xl border border-[rgba(99,120,160,0.15)] p-3">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={history}>
               <defs>
@@ -76,11 +76,11 @@ export default function ZoneDrillDown({ zoneId, zoneData, onClose }) {
                   <stop offset="95%" stopColor={statusColor} stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="1 4" stroke="rgba(255,255,255,0.04)" vertical={false} />
-              <XAxis dataKey="time" stroke="rgba(255,255,255,0.2)" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 10, fontFamily: 'JetBrains Mono' }} tickMargin={5} />
-              <YAxis domain={[0, 100]} stroke="rgba(255,255,255,0.2)" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 10, fontFamily: 'JetBrains Mono' }} />
+              <CartesianGrid strokeDasharray="1 4" stroke="rgba(99,120,160,0.18)" vertical={false} />
+              <XAxis dataKey="time" stroke="rgba(99,120,160,0.35)" tick={{ fill: 'rgba(95,107,124,0.9)', fontSize: 10, fontFamily: 'JetBrains Mono' }} tickMargin={5} />
+              <YAxis domain={[0, 100]} stroke="rgba(99,120,160,0.35)" tick={{ fill: 'rgba(95,107,124,0.9)', fontSize: 10, fontFamily: 'JetBrains Mono' }} />
               <Tooltip 
-                contentStyle={{ background: '#141720', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '4px', fontFamily: 'JetBrains Mono', fontSize: '11px' }}
+                contentStyle={{ background: '#FFFFFF', border: '1px solid rgba(99,120,160,0.25)', borderRadius: '8px', fontFamily: 'JetBrains Mono', fontSize: '11px' }}
                 itemStyle={{ color: statusColor }}
               />
               <Area type="monotone" dataKey="pressure" stroke="none" fill="url(#pressureFill)" />
@@ -90,21 +90,21 @@ export default function ZoneDrillDown({ zoneId, zoneData, onClose }) {
         </div>
       </div>
 
-      <div className="mb-6 bg-[#141720] border border-[rgba(59,139,235,0.25)] rounded-xl p-4">
+      <div className="mb-6 bg-[#F8FAFF] border border-[rgba(26,115,232,0.22)] rounded-xl p-4">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#3D4454]">AI Summary</h3>
-          <div className="flex items-center gap-1 text-[#3B8BEB] text-[10px] font-mono-data">
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#5F6B7C]">AI Summary</h3>
+          <div className="flex items-center gap-1 text-[#1A73E8] text-[10px] font-mono">
             <span aria-hidden="true">◆</span>
             <span>Powered by Gemini</span>
           </div>
         </div>
-        <p className="text-sm leading-relaxed text-[#D4D8E0]">
+        <p className="text-sm leading-relaxed text-[#1C2B4A]">
           {zoneData.ai_summary || (zoneData.explanation?.[0] ?? "No summary available yet.")}
         </p>
       </div>
 
       <div>
-        <h3 className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#3D4454] mb-3">Live Signals</h3>
+        <h3 className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#5F6B7C] mb-3">Live Signals</h3>
         <div className="space-y-4">
           <SignalBar label="ER Wait Delta (hrs)" value={signals.er_wait_delta} max={5} />
           <SignalBar label="Ambulance Count" value={signals.ambulance_count} max={10} />
@@ -126,17 +126,17 @@ function SignalBar({ label, value, max, unit = '' }) {
   if (percentage > 100) percentage = 100;
   
   // Choose color based on percentage (rough heuristic)
-  let color = '#2ECC8F';
-  if (percentage > 50) color = '#D4860A';
-  if (percentage > 80) color = '#C94040';
+  let color = '#1E8E6E';
+  if (percentage > 50) color = '#E37400';
+  if (percentage > 80) color = '#D93025';
 
   return (
     <div>
-      <div className="flex justify-between font-mono-data text-xs text-white/50 mb-1">
+      <div className="flex justify-between font-mono text-xs text-[#5F6B7C] mb-1">
         <span>{label}</span>
-        <span className="text-white/80">{typeof value === 'number' ? value.toFixed(1) : value}{unit}</span>
+        <span className="text-[#1C2B4A] font-bold">{typeof value === 'number' ? value.toFixed(1) : value}{unit}</span>
       </div>
-      <div className="bg-white/5 rounded-full h-1.5 w-full overflow-hidden">
+      <div className="bg-[#EEF3FF] rounded-full h-1.5 w-full overflow-hidden">
         <div 
           className="h-full rounded-full transition-all duration-700 ease-out" 
           style={{ width: `${percentage}%`, backgroundColor: color }}

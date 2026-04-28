@@ -132,8 +132,9 @@ class ScoringEngine:
 
         for zone in zones_state:
             sig = zone["signals"]
-            feat_vals = [sig[fn] for fn in FEATURE_NAMES]
-            X = np.array([feat_vals])
+            # Keep feature names consistent with training (model was fit on a DataFrame).
+            feat_vals = [sig.get(fn, 0.0) for fn in FEATURE_NAMES]
+            X = pd.DataFrame([feat_vals], columns=FEATURE_NAMES)
 
             use_fallback = False
             if self.model is None:

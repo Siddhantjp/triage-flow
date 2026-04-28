@@ -37,8 +37,11 @@ class StateStore:
         self.incidents: List[Incident] = []
         self.history: Dict[int, deque] = {}
         self.audit_log: List[Dict[str, Any]] = []
+        self.accepted_count: int = 0
+        self.weather_rain_mm: float = 0.0
         self._load_zones()
         self._create_units()
+        self._seed_mock_incidents()
 
     # ------------------------------------------------------------------
     # Initialisation helpers
@@ -61,19 +64,46 @@ class StateStore:
                 pressure_score=0.0,
                 status=ZoneStatus.green,
                 signals=ZoneSignals(
-                    er_wait_delta=round(random.uniform(-2, 5), 1),
-                    ambulance_count=random.randint(2, 4),
-                    volunteer_availability=round(random.uniform(0.5, 0.9), 2),
-                    incident_density_adjacent=random.randint(0, 3),
-                    crowd_density=round(random.uniform(0.1, 0.4), 2),
+                    # India/Bengaluru-ish baselines (busier peaks, more traffic-driven variance)
+                    er_wait_delta=round(random.uniform(-1, 8), 1),
+                    ambulance_count=random.randint(2, 6),
+                    volunteer_availability=round(random.uniform(0.35, 0.85), 2),
+                    incident_density_adjacent=random.randint(0, 6),
+                    crowd_density=round(random.uniform(0.15, 0.65), 2),
                     time_of_day=hour,
                 ),
             )
             self.history[zid] = deque(maxlen=MAX_HISTORY)
 
     def _create_units(self) -> None:
-        for i in range(1, 21):
-            self.units[i] = Unit(id=i, zone_id=i, status=UnitStatus.available)
+        # More units for a large Indian metro (mix of zones)
+        zone_ids = list(self.zones.keys())
+        for i in range(1, 41):
+            self.units[i] = Unit(
+                id=i,
+                zone_id=random.choice(zone_ids) if zone_ids else i,
+                status=UnitStatus.available,
+            )
+
+    def _seed_mock_incidents(self) -> None:
+        """Seed a small set of India-specific incidents for a richer demo on first load."""
+        # Keep this deterministic-ish and lightweight.
+        samples = [
+            (random.choice(list(self.zones.keys())), "Road accident (two-wheeler)", "medium", "Minor injuries reported; congestion building."),
+            (random.choice(list(self.zones.keys())), "Waterlogging / underpass flooded", "high", "Slow-moving traffic; stranded vehicles reported."),
+            (random.choice(list(self.zones.keys())), "Heat exhaustion", "low", "Dehydration case reported near bus stop."),
+            (random.choice(list(self.zones.keys())), "Power transformer fire", "high", "Smoke reported; BESCOM crew requested."),
+            (random.choice(list(self.zones.keys())), "Dengue cluster reported", "medium", "Local clinic reports rising fever cases."),
+        ]
+        for zid, itype, sev, desc in samples:
+            self.incidents.append(Incident(
+                id=str(uuid.uuid4()),
+                zone_id=int(zid),
+                type=itype,
+                severity=sev,
+                timestamp=datetime.now(timezone.utc).isoformat(),
+                description=f"{desc} (Bengaluru)"
+            ))
 
     # ------------------------------------------------------------------
     # Public API
@@ -113,6 +143,7 @@ class StateStore:
         for s in self.suggestions:
             if s.id == suggestion_id and s.status == SuggestionStatus.pending:
                 s.status = SuggestionStatus.accepted
+                self.accepted_count += 1
                 # Move the suggested units
                 for uid in s.unit_ids:
                     self.move_unit(uid, s.zone_id, UnitStatus.en_route)
@@ -165,7 +196,17 @@ class StateStore:
             zid = r["zone_id"]
             old_status = self.zones[zid].status
 
-            self.zones[zid].pressure_score = r["pressure_score"]
+            base_pressure = float(r["pressure_score"])
+            rain_mm = float(self.weather_rain_mm or 0.0)
+            if rain_mm < 2:
+                multiplier = 1.0
+            elif rain_mm < 10:
+                multiplier = 1.3
+            elif rain_mm < 30:
+                multiplier = 1.6
+            else:
+                multiplier = 2.0
+            self.zones[zid].pressure_score = min(100.0, base_pressure * multiplier)
             self.zones[zid].status = ZoneStatus(r["status"])
             self.zones[zid].explanation = r["explanation"]
             self.zones[zid].ai_summary = r.get("ai_summary", "")
@@ -174,7 +215,7 @@ class StateStore:
             # History
             self.history[zid].append(HistoryEntry(
                 timestamp=now_iso,
-                pressure_score=r["pressure_score"],
+                pressure_score=self.zones[zid].pressure_score,
                 status=r["status"],
             ))
 
@@ -218,6 +259,7 @@ class StateStore:
         self.suggestions.clear()
         self.incidents.clear()
         self.audit_log.clear()
+        self.accepted_count = 0
         for zid in self.history:
             self.history[zid].clear()
         hour = datetime.now().hour

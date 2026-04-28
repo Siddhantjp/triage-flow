@@ -44,12 +44,12 @@ curl -s -X POST "${BASE_URL}/simulate/reset" >/dev/null || record_failure "Could
 sleep 1
 curl -s -X POST "${BASE_URL}/simulate/flood" >/dev/null || record_failure "Could not start flood scenario"
 
-echo "Waiting for Zone 12 (Floodplain) to hit red (max 240s)..."
+echo "Waiting for Bellandur (Zone 7) to hit red (max 240s)..."
 ZONE_RED=0
 for _ in $(seq 1 80); do
   STATE_JSON=$(curl -s --max-time 10 "${BASE_URL}/state")
   if [[ -n "${STATE_JSON}" ]]; then
-    CHECK_RESULT=$(python -c "import json,sys; data=json.loads(sys.argv[1]); z=next((x for x in data.get('zones',[]) if x.get('id')==12),{}); print('RED' if z.get('status')=='red' and z.get('name')=='Floodplain' else 'WAIT')" "${STATE_JSON}" 2>/dev/null)
+    CHECK_RESULT=$(python -c "import json,sys; data=json.loads(sys.argv[1]); z=next((x for x in data.get('zones',[]) if x.get('id')==7),{}); print('RED' if z.get('status')=='red' and z.get('name')=='Bellandur' else 'WAIT')" "${STATE_JSON}" 2>/dev/null)
     if [[ "${CHECK_RESULT}" == "RED" ]]; then
       ZONE_RED=1
       break
@@ -59,7 +59,7 @@ for _ in $(seq 1 80); do
 done
 
 if [[ ${ZONE_RED} -ne 1 ]]; then
-  record_failure "Zone 12 did not reach red within 4 minutes as Floodplain"
+  record_failure "Zone 7 did not reach red within 4 minutes as Bellandur"
 fi
 
 if [[ ${#FAILURES[@]} -eq 0 ]]; then

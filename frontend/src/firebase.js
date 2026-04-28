@@ -11,13 +11,12 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
 };
 
-let app = null;
 let db = null;
 
 const hasCoreConfig = Boolean(firebaseConfig.apiKey && firebaseConfig.databaseURL && firebaseConfig.projectId);
 if (hasCoreConfig) {
-  app = initializeApp(firebaseConfig);
-  db = getDatabase(app);
+  const firebaseApp = initializeApp(firebaseConfig);
+  db = getDatabase(firebaseApp);
 }
 
 export { db };

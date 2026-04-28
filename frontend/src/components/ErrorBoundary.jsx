@@ -1,12 +1,12 @@
-import React from 'react';
+import { Component } from 'react';
 
-class ErrorBoundary extends React.Component {
+class ErrorBoundary extends Component {
   constructor(props) {
     super(props);
     this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError() {
     return { hasError: true };
   }
 
@@ -14,7 +14,7 @@ class ErrorBoundary extends React.Component {
     console.error("Uncaught error:", error, errorInfo);
   }
 
-  componentDidUpdate(prevProps, prevState) {
+  componentDidUpdate() {
     if (this.state.hasError) {
       setTimeout(() => {
         window.location.reload();

@@ -18,16 +18,20 @@ from state import StateStore
 # T+210s = Tick 7
 # T+240s = Tick 8
 
-FLOOD_ZONE = 12
-FLOOD_ADJACENT = [11, 13]
+FLOOD_ZONE = 7  # Bellandur (monsoon waterlogging hotspot)
+FLOOD_ADJACENT = [6, 8]  # Marathahalli, Sarjapur Road
 
 INCIDENT_TYPES = [
-    ("Structural collapse", "critical"),
-    ("Road flooding", "high"),
-    ("Power outage", "medium"),
-    ("Evacuation request", "critical"),
-    ("Medical emergency", "high"),
-    ("Water rescue needed", "critical"),
+    ("Road accident (Outer Ring Road)", "high"),
+    ("Waterlogging / underpass flooded", "critical"),
+    ("Tree fall / pole collapse", "medium"),
+    ("Power transformer fire", "high"),
+    ("Sewage overflow / contamination", "medium"),
+    ("Apartment evacuation request", "critical"),
+    ("Electrocution hazard", "critical"),
+    ("Heat exhaustion case", "medium"),
+    ("Dengue cluster reported", "high"),
+    ("Metro service disruption", "medium"),
 ]
 
 
@@ -74,7 +78,7 @@ class Simulator:
         z12 = self.store.zones[FLOOD_ZONE]
         s12 = z12.signals
         
-        # --- T+0 (already started) and throughout: ER Spike in Zone 12 ---
+        # --- T+0 and throughout: ER spike in flooded zone ---
         # We ramp it up every tick.
         s12.er_wait_delta = min(65.0, s12.er_wait_delta + 7.5)
         
@@ -91,17 +95,17 @@ class Simulator:
             
         # --- T+180s (Tick 6): First formal incident report ---
         if self.flood_tick == 6:
-            self._add_flood_incident("Major structural collapse (Flood-related)")
+            self._add_flood_incident("Severe waterlogging reported; traffic gridlock near ORR.")
             
         # --- T+210s (Tick 7): Second incident ---
         if self.flood_tick == 7:
-            self._add_flood_incident("Widespread power failure in Zone 12")
+            self._add_flood_incident("Transformer trip + low-lying areas inundated. Evacuation assistance requested.")
             
         # --- T+240s (Tick 8): Ensure Zone 12 hits red ---
         if self.flood_tick >= 8:
             s12.er_wait_delta = max(80.0, s12.er_wait_delta)
             s12.crowd_density = 0.95
-            s12.incident_density_adjacent = 12.0
+            s12.incident_density_adjacent = 12
 
     def _add_flood_incident(self, description: str) -> None:
         itype, severity = random.choice(INCIDENT_TYPES)

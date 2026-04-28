@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { jsPDF } from 'jspdf';
 import { onValue, ref } from 'firebase/database';
@@ -103,19 +103,19 @@ export default function SDGPanel({
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: '100%', opacity: 0 }}
       transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-      className="fixed top-0 right-0 h-full w-[420px] z-[2200] bg-[#0F1218] border-l border-[rgba(255,255,255,0.07)] shadow-[-20px_0_60px_rgba(0,0,0,0.5)] p-6 overflow-y-auto"
+      className="fixed top-0 right-0 h-full w-[420px] z-[3000] bg-white border-l border-[rgba(99,120,160,0.18)] shadow-[-20px_0_60px_rgba(0,0,0,0.12)] p-6 overflow-y-auto"
     >
       <div className="flex justify-between items-center mb-5">
-        <h2 className="font-mono-data text-[10px] uppercase tracking-[0.15em] text-[#3D4454]">Impact</h2>
+        <h2 className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#5F6B7C]">Impact</h2>
         <button
           onClick={onClose}
-          className="text-[#888780] hover:text-[#e8e6e0] text-2xl font-bold leading-none"
+          className="text-[#9AA3B0] hover:text-[#1C2B4A] text-2xl font-bold leading-none"
         >
           &times;
         </button>
       </div>
 
-      <p className="text-sm text-[#D4D8E0] mb-4 font-mono-data">
+      <p className="text-sm text-[#1C2B4A] mb-4 font-mono">
         Aligned with UN SDG 11 (Sustainable Cities) and SDG 3 (Good Health)
       </p>
 
@@ -125,19 +125,19 @@ export default function SDGPanel({
         <Metric label="Units optimally positioned" value={unitsOptimallyPositioned} />
       </div>
 
-      <blockquote className="border-l-2 border-[#3D4454] pl-3 text-sm text-[#6B7280] mb-5 font-mono-data">
+      <blockquote className="border-l-2 border-[rgba(99,120,160,0.6)] pl-3 text-sm text-[#5F6B7C] mb-5 font-mono">
         "Make cities inclusive, safe, resilient, and sustainable."
       </blockquote>
 
       {!firebaseAvailable && (
-        <p className="text-xs text-[#f3c4c4] mb-3">
+        <p className="text-xs text-[#D93025] mb-3 font-mono">
           Firebase not configured. Report will include current metrics only.
         </p>
       )}
 
       <button
         onClick={downloadImpactReport}
-        className="w-full border border-[#3B8BEB] text-[#3B8BEB] hover:bg-[#1E2A3A] font-mono-data transition-all px-4 py-2 rounded"
+        className="w-full border border-[rgba(26,115,232,0.35)] text-[#1A73E8] hover:bg-[#EEF3FF] font-mono transition-all px-4 py-2 rounded-lg"
       >
         Download Impact Report
       </button>
@@ -147,9 +147,9 @@ export default function SDGPanel({
 
 function Metric({ label, value }) {
   return (
-    <div className="bg-[#141720] border border-[rgba(255,255,255,0.08)] rounded-xl p-4">
-      <p className="font-mono-data text-[10px] uppercase tracking-widest text-white/40">{label}</p>
-      <p className="font-mono-data text-3xl font-bold text-[#D4D8E0] mt-1">{value}</p>
+    <div className="bg-[#F8FAFF] border border-[rgba(99,120,160,0.15)] rounded-xl p-4">
+      <p className="font-mono text-[10px] uppercase tracking-widest text-[#5F6B7C]">{label}</p>
+      <p className="font-mono text-3xl font-bold text-[#1C2B4A] mt-1">{value}</p>
     </div>
   );
 }
